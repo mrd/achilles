@@ -1,3 +1,24 @@
+achilles (2-4) unstable; urgency=low
+
+  * Change maintainer address.
+  * Recompile for new g++ (Closes: #221382)
+  * Tracking the wild and crazy ``progress'' of C++: iostream.h -> iostream.
+  * Missed a ``using namespace std;'' from a file during the last C++ ``fix''
+  * Updated Standards-Version.
+  * Build-Depend on debhelper (>> 2.0.0).
+  * Fixed typo in menu file.
+
+ -- Matthew Danish <mrd@debian.org>  Thu,  4 Mar 2004 11:00:45 -0500
+
+achilles (2-3) unstable; urgency=low
+
+  * Patch to accomodate g++ 3.2 (curse C++), thanks Jeroen Vermeulen,
+    (Closes: #174918)
+  * Bumped libpng2-dev to libpng3-dev
+  * Added menu entry, (Closes: #172853)
+
+ -- Matthew Danish <mdanish@andrew.cmu.edu>  Thu, 23 Jan 2003 16:02:05 -0500
+
 achilles (2-2) unstable; urgency=low
 
   * Recompiled against the new Debian libsdl packages. (Closes: #117522)
