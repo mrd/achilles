@@ -1,3 +1,10 @@
+achilles (2-4.2) unstable; urgency=low
+
+  * Non-maintainer upload.
+  * Build-Depend on xlibmesa-gl and -dev (Closes: #336370).
+
+ -- Christoph Berg <myon@debian.org>  Sat, 29 Oct 2005 22:34:48 +0200
+
 achilles (2-4.1) unstable; urgency=low
 
   * Non-maintainer upload.

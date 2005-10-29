@@ -2,7 +2,7 @@ Source: achilles
 Section: science
 Priority: optional
 Maintainer: Matthew Danish <mrd@debian.org>
-Build-Depends: debhelper (>> 2.0.0), xlibmesa3 | libgl1, libsdl1.2-dev, xlibs (>= 4.0.1-11), zlib1g-dev, libpng3-dev, xlibmesa-dev | libgl-dev
+Build-Depends: debhelper (>> 2.0.0), xlibmesa-gl | libgl1, libsdl1.2-dev, xlibs (>= 4.0.1-11), zlib1g-dev, libpng3-dev, xlibmesa-gl-dev | libgl-dev
 Standards-Version: 3.6.1
 
 Package: achilles
