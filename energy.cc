@@ -89,8 +89,8 @@ double EnergyClass::Regen(double meta) {
 
 bool EnergyClass::EatFood(double f) {
   food+=f;
-  if(f>fcap) f=fcap;
-  if(f<0) f=0;
+  if(food>fcap) food=fcap;
+  if(food<0) food=0;
   return true;
 }
 

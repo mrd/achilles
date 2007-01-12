@@ -1,3 +1,10 @@
+achilles (2-7) unstable; urgency=low
+
+  * QA upload.
+  * Correct programing error in EnergyClass.cc. (Closes: #397424)
+
+ -- Mohammed Adnène Trojette <adn+deb@diwi.org>  Fri, 12 Jan 2007 02:59:59 +0100
+
 achilles (2-6) unstable; urgency=low
 
   * QA Upload
