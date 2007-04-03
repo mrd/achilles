@@ -1,3 +1,13 @@
+achilles (2-8) unstable; urgency=low
+
+  * New Maintainer. (Closes: #361167)
+  * Added patch from Martin Michlmayr <tbm@cyrius.com> to add missing include
+    required to build with GCC 4.3 (Closes: #417066).
+  * debian/copyright: Update.
+  * debian/watch: Remove.
+
+ -- Manfred Lichtenstern <manfred@lichtenstern.biz>  Tue,  3 Apr 2007 18:56:00 +0200
+
 achilles (2-7) unstable; urgency=low
 
   * QA upload.
