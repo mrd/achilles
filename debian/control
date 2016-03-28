@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: Manfred Lichtenstern <manfred@lichtenstern.biz>
 Build-Depends: debhelper (>= 5), autotools-dev, libsdl1.2-dev, libpng12-dev
 Standards-Version: 3.7.2
+Homepage: http://achilles.sourceforge.net/
 
 Package: achilles
 Architecture: any

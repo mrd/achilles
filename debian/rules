@@ -53,7 +53,6 @@ binary-arch: build install
 	dh_installman debian/achilles.1
 	dh_install debian/achilles.desktop usr/share/applications/
 	dh_install debian/achilles.svg usr/share/pixmaps/
-	dh_desktop
 	dh_link
 	dh_strip
 	dh_compress
