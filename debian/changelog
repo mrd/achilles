@@ -1,3 +1,18 @@
+achilles (2-9) unstable; urgency=medium
+
+  * QA upload.
+  * Source format 3.0 (quilt)
+  * Bumped compat level to 10
+  * Converted d/rules to dh_* format
+  * Removed menu file 
+  * Set maintainer to Debian QA Group
+  * Converted d/changelog to machine-readable format
+  * Standards version 4.0.1
+  * Removed deprecated encoding from .desktop file
+  * Dropped unneeded build-dep on autotools-dev
+
+ -- David William Richmond Davies-Jones <david@exultantmonkey.co.uk>  Thu, 31 Aug 2017 02:12:58 +0100
+
 achilles (2-8.2) unstable; urgency=medium
 
   * Non-maintainer upload.

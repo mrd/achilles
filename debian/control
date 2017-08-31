@@ -1,15 +1,15 @@
 Source: achilles
 Section: science
 Priority: optional
-Maintainer: Manfred Lichtenstern <manfred@lichtenstern.biz>
-Build-Depends: debhelper (>= 5), autotools-dev, libsdl1.2-dev, libpng-dev
-Standards-Version: 3.7.2
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Build-Depends: debhelper (>= 10), libpng-dev, libsdl1.2-dev
+Standards-Version: 4.0.1
 Homepage: http://achilles.sourceforge.net/
 
 Package: achilles
 Architecture: any
-Depends: ${shlibs:Depends}
-Description: An artificial life and evolution simulator
+Depends: ${misc:Depends}, ${shlibs:Depends}
+Description: Artificial life and evolution simulator
  Achilles is an artificial life and evolution simulator that uses Hebbian
  neural networks and OpenGL/SDL to simulate life in a simplified environment.
  It is based on Larry Yaeger's PolyWorld.

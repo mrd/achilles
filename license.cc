@@ -1,5 +1,4 @@
-using namespace std;
-#include<iostream>
+#include<iostream.h>
 #include"defines.h"
 
 bool ShowLicense() {
