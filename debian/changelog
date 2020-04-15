@@ -16,6 +16,7 @@ achilles (2-10) unstable; urgency=medium
   * debian/patches/previous.patch: renamed to 010_previous.patch.
   * debian/rules: removed trash.
   * debian/salsa-ci.yml: added to provide CI tests for Salsa.
+  * debian/tests/control: created to perform trivial CI tests.
 
  -- Joao Eriberto Mota Filho <eriberto@debian.org>  Wed, 15 Apr 2020 17:58:03 -0300
 

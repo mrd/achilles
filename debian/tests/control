@@ -1,0 +1,6 @@
+Test-Command: achilles -h
+
+Test-Command: achilles -v
+
+Test-Command: xvfb-run -a achilles &
+Depends: @, xauth, xvfb
