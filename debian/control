@@ -4,6 +4,7 @@ Priority: optional
 Maintainer: Debian QA Group <packages@qa.debian.org>
 Build-Depends: debhelper-compat (= 12), libpng-dev, libsdl1.2-dev
 Standards-Version: 4.0.1
+Rules-Requires-Root: no
 Homepage: http://achilles.sourceforge.net/
 
 Package: achilles
