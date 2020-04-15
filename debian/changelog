@@ -30,7 +30,7 @@ achilles (2-9) unstable; urgency=medium
   * Source format 3.0 (quilt)
   * Bumped compat level to 10
   * Converted d/rules to dh_* format
-  * Removed menu file 
+  * Removed menu file
   * Set maintainer to Debian QA Group
   * Converted d/changelog to machine-readable format
   * Standards version 4.0.1
