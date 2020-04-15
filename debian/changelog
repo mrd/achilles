@@ -13,6 +13,7 @@ achilles (2-10) unstable; urgency=medium
       - Updated packaging copyright information.
       - Updated the GPL-2+ text license.
   * debian/docs: removed ChangeLog, installed automatically.
+  * debian/patches/previous.patch: renamed to 010_previous.patch.
 
  -- Joao Eriberto Mota Filho <eriberto@debian.org>  Wed, 15 Apr 2020 17:58:03 -0300
 
