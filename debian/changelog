@@ -1,7 +1,10 @@
 achilles (2-10) unstable; urgency=medium
 
   * QA upload.
-  * 
+  * Using new DH level format. Consequently:
+      - debian/compat: removed.
+      - debian/control: changed from 'debhelper' to 'debhelper-compat' in
+        Build-Depends field and bumped level to 12.
 
  -- Joao Eriberto Mota Filho <eriberto@debian.org>  Wed, 15 Apr 2020 17:58:03 -0300
 
