@@ -15,7 +15,9 @@ achilles (2-10) unstable; urgency=medium
       - Updated the GPL-2+ text license.
   * debian/docs: removed ChangeLog, installed automatically.
   * debian/patches/previous.patch: renamed to 010_previous.patch.
-  * debian/rules: removed trash.
+  * debian/rules:
+      - Added DEB_BUILD_MAINT_OPTIONS variable to improve GCC hardening.
+      - Removed trash.
   * debian/salsa-ci.yml: added to provide CI tests for Salsa.
   * debian/tests/control: created to perform trivial CI tests.
   * debian/watch: created.
