@@ -1,6 +1,10 @@
 achilles (2-11) unstable; urgency=medium
 
   * QA upload.
+  * Added the AppStream metadata. Consequently:
+      - debian/install: added a line to install the metadata.
+      - debian/upstream/net.sourceforge.achilles.achilles.metainfo.xml:
+        created.
   * debian/control:
       - Bumped Standards-Version to 4.6.0.
       - Migrated DH level to 13.

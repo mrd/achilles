@@ -1,2 +1,3 @@
-debian/achilles.desktop usr/share/applications
-debian/achilles.svg     usr/share/pixmaps/
+debian/achilles.desktop                                        usr/share/applications/
+debian/achilles.svg                                            usr/share/pixmaps/
+debian/upstream/net.sourceforge.achilles.achilles.metainfo.xml usr/share/metainfo/
