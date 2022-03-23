@@ -1,6 +1,5 @@
 Test-Command: achilles -h
+Restrictions: superficial
 
 Test-Command: achilles -v
-
-Test-Command: xvfb-run -a achilles &
-Depends: @, xauth, xvfb
+Restrictions: superficial
