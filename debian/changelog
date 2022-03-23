@@ -65,7 +65,7 @@ achilles (2-8.1) unstable; urgency=medium
 
   * Non-maintainer upload.
   * Change B-D from libpng12-dev to libpng-dev. (Closes: #662264)
-  * Add homapage to d/control (Closes: #816234)
+  * Add homepage to d/control (Closes: #816234)
   * d/rules: Remove noop dh_desktop (Closes: #817288)
 
  -- Tobias Frost <tobi@debian.org>  Mon, 28 Mar 2016 14:14:12 +0200
