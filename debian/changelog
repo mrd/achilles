@@ -2,6 +2,7 @@ achilles (2-11) unstable; urgency=medium
 
   * QA upload.
   * debian/control:
+      - Bumped Standards-Version to 4.6.0.
       - Migrated DH level to 13.
 
  -- Joao Eriberto Mota Filho <eriberto@debian.org>  Tue, 22 Mar 2022 21:33:58 -0300
