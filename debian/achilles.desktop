@@ -8,3 +8,4 @@ Exec=achilles
 Icon=achilles
 Categories=Application;Education;Science;Biology;Simulation;
 Keywords=evolution;simulator;Hebbian;neural;networks;virtual;organisms
+X-AppStream-Ignore=true

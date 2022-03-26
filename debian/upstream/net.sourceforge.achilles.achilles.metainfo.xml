@@ -5,7 +5,7 @@
   <name>achilles</name>
   <summary>Artificial life and evolution simulator</summary>
 
-  <metadata_license>GPL-2+</metadata_license>
+  <metadata_license>MIT</metadata_license>
   <project_license>GPL-2.0-or-later</project_license>
 
   <description>

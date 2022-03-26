@@ -1,7 +1,14 @@
 achilles (2-12) unstable; urgency=medium
 
   * QA upload.
-  * 
+  * Changed the licensing of the AppStream metadata from GPL-2+ to MIT, because
+    GPL-2+ is not a valid license for it. More details can be viewed at
+    https://www.freedesktop.org/software/appstream/docs/chap-Metadata.html#tag-metadata_license
+    Consequently:
+      - debian/upstream/net.sourceforge.achilles.achilles.metainfo.xml: changed
+        the licensing to MIT.
+      - debian/achilles.desktop: added 'X-AppStream-Ignore=true'.
+      - debian/copyright: added a new block about the AppStream metadata.
 
  -- Joao Eriberto Mota Filho <eriberto@debian.org>  Thu, 24 Mar 2022 17:55:36 -0300
 
