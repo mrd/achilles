@@ -10,7 +10,7 @@ achilles (2-12) unstable; urgency=medium
       - debian/achilles.desktop: added 'X-AppStream-Ignore=true'.
       - debian/copyright: added a new block about the AppStream metadata.
 
- -- Joao Eriberto Mota Filho <eriberto@debian.org>  Thu, 24 Mar 2022 17:55:36 -0300
+ -- Joao Eriberto Mota Filho <eriberto@debian.org>  Fri, 25 Mar 2022 23:36:19 -0300
 
 achilles (2-11) unstable; urgency=medium
 
