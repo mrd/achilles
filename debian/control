@@ -2,7 +2,11 @@ Source: achilles
 Section: science
 Priority: optional
 Maintainer: Debian QA Group <packages@qa.debian.org>
-Build-Depends: debhelper-compat (= 13), libpng-dev, libsdl1.2-dev
+Build-Depends:
+ debhelper-compat (= 13),
+ libpng-dev,
+ libglu1-mesa-dev,
+ libsdl1.2-dev,
 Standards-Version: 4.6.0
 Rules-Requires-Root: no
 Homepage: http://achilles.sourceforge.net/

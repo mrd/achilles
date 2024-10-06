@@ -1,3 +1,10 @@
+achilles (2-13) unstable; urgency=medium
+
+  * QA upload.
+  * Add explicit build-dependency on libglu1-mesa-dev (Closes: #1039072)
+
+ -- Alexandre Detiste <tchet@debian.org>  Sun, 06 Oct 2024 15:47:05 +0200
+
 achilles (2-12) unstable; urgency=medium
 
   * QA upload.
