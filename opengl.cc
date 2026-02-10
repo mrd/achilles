@@ -100,7 +100,7 @@ bool OpenGLClass::Transform(double xpos,double ypos,double zpos,double yrot) {
   GLfloat transmatrix[16]={1,0,0,0,
                            0,1,0,0,
                            0,0,1,0,
-                           -xpos,-ypos,-zpos,1};
+                           (GLfloat)-xpos,(GLfloat)-ypos,(GLfloat)-zpos,1};
   
 
   glLoadIdentity();
@@ -320,9 +320,9 @@ bool OpenGLClass::CheckInput(double &xpos,double &ypos,double &zpos,double &yrot
 }
 
 
-bool OpenGLClass::Screenshot(char *filename) {
+bool OpenGLClass::Screenshot(const char *filename) {
 
-  bool PNGScreenShot(char *);
+  bool PNGScreenShot(const char *);
   return PNGScreenShot(filename);
 
 }

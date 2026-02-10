@@ -36,7 +36,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 static FILE *_fp;
 #endif
 
-bool PNGScreenShot(char *filename) {
+bool PNGScreenShot(const char *filename) {
 #ifdef PNG_SCREENSHOT
   void user_write_data(png_structp png_ptr,png_bytep data, png_size_t length);
   void user_flush_data(png_structp png_ptr);

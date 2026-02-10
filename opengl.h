@@ -47,7 +47,7 @@ public:
   bool Clear();
   bool DrawStack(stack<EventStack> &);
   bool CheckInput(double &,double &,double &,double &,int &,int &);
-  bool Screenshot(char *);
+  bool Screenshot(const char *);
 };
 
 #endif
