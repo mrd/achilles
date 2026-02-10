@@ -1,0 +1,15 @@
+# Build artifacts
+*.o
+achilles
+
+# Autoconf/automake generated files
+autom4te.cache/
+config.h
+config.log
+config.status
+stamp-h1
+Makefile
+.deps/
+
+# Editor backups
+*~
