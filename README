@@ -1,16 +1,11 @@
-Achilles 1
+Achilles 3
 ~~~~~~~~~~
 
 Achilles is a simulation of Darwinian evolution in an extremely simplified
 virtual world, that permits freely interacting virtual organisms to fight,
 mate, and feed, learning as they go with Hebbian neural networks.
 
-A note on the version number
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The former version numbers were: 0.0.1, through 0.0.5.  I have
-written a bit more about the change in version number in the
-file "NEWS" and in the "ChangeLog".
+See ChangeLog for version history.
 
 What you need to install
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -73,14 +68,16 @@ them a shot: make -f Makefile.win32 or make -f Makefile.solaris
 Command-line Options
 ~~~~~~~~~~~~~~~~~~~~
 
-achilles [ -v | -h | -x <n> | -z <n> | -f <n> | <n> ]
+achilles [ -v | -h | -x <n> | -z <n> | -f <n> | --fps <n> | --debug | <n> ]
 
--v	-  Show current version
--h      -  Show options and default settings
--x <n>  -  The X-dimension width of the world
--z <n>  -  The Z-dimension length of the world
--f <n>  -  The minimum amount of food in the world
-<n>     -  The minimum number of organisms in the world
+-v        -  Show current version
+-h        -  Show options and default settings
+-x <n>    -  The X-dimension width of the world
+-z <n>    -  The Z-dimension length of the world
+-f <n>    -  The minimum amount of food in the world
+--fps <n> -  Target frames per second (default: 60)
+--debug   -  Enable debug output
+<n>       -  The minimum number of organisms in the world
 
 Suggested options:
 achilles -x 16 -z 16 -f 10 10

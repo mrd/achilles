@@ -24,3 +24,13 @@
  * Added 'using namespace std;' for g++ 3.0's benefit
  * Fixed configure.in to work on hppa, arm.
 
+3 (02/10/2026):
+ * Fixed critical color bugs: RAND_MAX vs LONG_MAX in gene scaling
+ * Fixed integer division bug (3/4 -> 0.75) in color calculation
+ * Added framerate limiting (60 FPS default, configurable with --fps)
+ * Added --debug flag for diagnostic output
+ * Fixed compiler warnings (narrowing conversions, string literals)
+ * Modernized autoconf: configure.in -> configure.ac
+ * Removed obsolete autoconf files (acconfig.h, stamp-h.in)
+ * Display contributors in license message
+

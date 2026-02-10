@@ -1,5 +1,5 @@
 dnl Process this file with autoconf to produce a configure script.
-AC_INIT([achilles],[2])
+AC_INIT([achilles],[3])
 AC_CONFIG_SRCDIR([hebbian.cc])
 AC_CONFIG_AUX_DIR(config)
 AC_CONFIG_HEADERS([config.h])
