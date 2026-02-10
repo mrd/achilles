@@ -11,6 +11,8 @@
 
 #define ACHILLES_VERSION 2
 
+#define TARGET_FPS 30
+
 #define USER_SPEED 0.2
 #define SCREEN_W 640
 #define SCREEN_H 480

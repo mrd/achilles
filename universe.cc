@@ -21,7 +21,9 @@ using namespace std;
 #include<iostream>
 #include<stdio.h>
 #include<math.h>
+#include<SDL/SDL.h>
 #include"universe.h"
+#include"defines.h"
 #include"opengl.h"
 #include"world.h"
 #include"orglist.h"
@@ -138,7 +140,12 @@ bool UniverseClass::MainLoop() {
   long start_time = time(NULL);
   long cur_time = start_time;
 
+  const int FRAME_DELAY = 1000 / TARGET_FPS;
+  Uint32 frame_start;
+  int frame_time;
+
   while(!done) {
+    frame_start = SDL_GetTicks();
 
     Update();
 
@@ -149,6 +156,11 @@ bool UniverseClass::MainLoop() {
       printf("Frames per second: %f\n", double(double(frames)/double(cur_time-start_time)));
       start_time=cur_time;
       frames=0;
+    }
+
+    frame_time = SDL_GetTicks() - frame_start;
+    if(frame_time < FRAME_DELAY) {
+      SDL_Delay(FRAME_DELAY - frame_time);
     }
   }
   return true;
