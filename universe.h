@@ -1,4 +1,4 @@
-/* 
+/*
 
 Copyright (C) 2000 Matthew Danish
 
@@ -26,6 +26,7 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include"color.h"
 
 extern int TARGET_FPS;
+extern bool DEBUG_MODE;
 
 
 class WorldClass;

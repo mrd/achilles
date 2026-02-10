@@ -1,4 +1,4 @@
-/* 
+/*
 
 Copyright (C) 2000 Matthew Danish
 
@@ -33,14 +33,15 @@ int FLOOR_BLOCKS_Z=6;
 int NUM_ORGANISMS=3;
 int NUM_FOOD=3;
 int TARGET_FPS=60;
+bool DEBUG_MODE=false;
 
 bool ShowLicense();
 
 bool ShowUsage(char *);
 
 bool ShowUsage(char *pn) {
-  printf("Usage: %s [ -x <num of blocks in x axis> | -z <num blocks in z axis | -f <num of initial food> | --fps <target FPS> | <num of initial creatures> | -v | -h]\n",pn);
-  printf("\n-v prints the version.\n-h prints this help.\nRest are self explanatory.\nKeys\n~~~~\nYou start off in the middle of the \"world\"\nThe arrow keys move you around, up and down are forward and back,\nand right and left will turn you with respect to the y axis.\nPageUp moves you up the y axis and PageDown moves you down it.\nESC quits.\n");
+  printf("Usage: %s [ -x <num of blocks in x axis> | -z <num blocks in z axis | -f <num of initial food> | --fps <target FPS> | --debug | <num of initial creatures> | -v | -h]\n",pn);
+  printf("\n-v prints the version.\n-h prints this help.\n--debug enables debug output.\nRest are self explanatory.\nKeys\n~~~~\nYou start off in the middle of the \"world\"\nThe arrow keys move you around, up and down are forward and back,\nand right and left will turn you with respect to the y axis.\nPageUp moves you up the y axis and PageDown moves you down it.\nESC quits.\n");
   printf("Defaults are: \n-x %d\n-z %d\n-f %d\n--fps %d\nand initial creatures: %d\n",FLOOR_BLOCKS_X,FLOOR_BLOCKS_Z,NUM_FOOD,TARGET_FPS,NUM_ORGANISMS);
   return true;
 }
@@ -57,6 +58,8 @@ int main(int argc, char *argv[]) {
       if(strncmp(argv[i], "--fps", 5) == 0) {
 	i++;
 	TARGET_FPS = atoi(argv[i]);
+      } else if(strncmp(argv[i], "--debug", 7) == 0) {
+	DEBUG_MODE = true;
       } else {
 	switch(argv[i][1]) {
 	case 'h':

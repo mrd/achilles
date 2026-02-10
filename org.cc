@@ -1,4 +1,4 @@
-/* 
+/*
 
 Copyright (C) 2000 Matthew Danish
 
@@ -23,6 +23,7 @@ using namespace std;
 #include"id.h"
 #include"energy.h"
 #include"hebbian.h"
+#include"universe.h"
 #include"defines.h"
 
 OrganismClass::OrganismClass(IdToken *token,
@@ -97,7 +98,11 @@ short OrganismClass::Type(short t) {
   if(t==ORGANISM_LIVE) {
     color.R(0);
     color.G(0);
-    color.B(genes.Color()*3/4 + 1/4);
+    double blue_val = genes.Color() * 0.75;
+    color.B(blue_val);
+    if(DEBUG_MODE) {
+      printf("Setting organism color: B=%f (genes.Color()=%f)\n", blue_val, genes.Color());
+    }
   } else if(t==ORGANISM_FOOD) {
     color.R(1);
     color.G(1);
@@ -107,14 +112,14 @@ short OrganismClass::Type(short t) {
   type=t;
   return type;
 }
-  
+
 bool OrganismClass::Lifetick() {
 
   if(type==ORGANISM_LIVE) {
     // Regenerate some health
     Energy().Regen(Genes().Metabolism());
-    
-    
+
+
     if(!--lifespan) {
       Type(ORGANISM_FOOD);
       Energy().TakeDamage(Energy().Health());

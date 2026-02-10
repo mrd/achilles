@@ -1,4 +1,4 @@
-/* 
+/*
 
 Copyright (C) 2000 Matthew Danish
 
@@ -37,7 +37,7 @@ GeneClass::GeneClass(GeneClass &a,GeneClass &b) {
   int i;
   for(i=0;i<NUM_GENES;i++) {
     if(double(rand())/RAND_MAX*100.0 <= a.MutationRate())
-      DNA.push_back(SCALE(rand(),0,LONG_MAX,GeneLimits[i].min,GeneLimits[i].max));
+      DNA.push_back(SCALE(rand(),0,RAND_MAX,GeneLimits[i].min,GeneLimits[i].max));
     else {
       if((int)((double)(rand())/RAND_MAX*2)) {
 	DNA.push_back(a.DNA[i]);
@@ -59,7 +59,7 @@ double GeneClass::Variance(GeneClass &a) {
   double abs_d(double);
   double average=0;
 
-  for(int i=0;i<NUM_GENES;i++) 
+  for(int i=0;i<NUM_GENES;i++)
     average+= double(DNA[i] - a.DNA[i])/double(GeneLimits[i].max - GeneLimits[i].min);
   average/=NUM_GENES;
 #ifdef _DEBUG
@@ -90,9 +90,9 @@ BrainInfoClass GeneClass::Brain() {
 
 bool GeneClass::IsViable() {
   int i;
-  if(MIN_VOLUME > DNA[0]*DNA[1]*DNA[2] || 
+  if(MIN_VOLUME > DNA[0]*DNA[1]*DNA[2] ||
      DNA[0]*DNA[1]*DNA[2] > MAX_VOLUME) return false;
-  
+
   for(i=0;i<NUM_GENES;i++) {
     if(GeneLimits[i].min > DNA[i] || DNA[i] > GeneLimits[i].max)
       return false;
@@ -143,7 +143,7 @@ bool GeneClass::MakeViable() {
 
 
   for(i=0;i<NUM_GENES;i++)
-    DNA[i]=SCALE(DNA[i],0,LONG_MAX,GeneLimits[i].min,GeneLimits[i].max);
+    DNA[i]=SCALE(DNA[i],0,RAND_MAX,GeneLimits[i].min,GeneLimits[i].max);
 
   return true;
 }

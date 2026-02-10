@@ -1,4 +1,4 @@
-/* 
+/*
 
 Copyright (C) 2000 Matthew Danish
 
@@ -41,14 +41,14 @@ using namespace std;
 
 /*
  * universe.cc
- * 
+ *
  * Contains the UniverseClass member functions
- * UniverseClass contains all the objects that are 
+ * UniverseClass contains all the objects that are
  * related to the simulation
  *
- * Note: all code surrounded by #ifdef _DEBUG .... 
- * #endif is code capable of being turned on and 
- * off for debugging purposes 
+ * Note: all code surrounded by #ifdef _DEBUG ....
+ * #endif is code capable of being turned on and
+ * off for debugging purposes
  * (or any purposes for that matter)
  */
 
@@ -113,7 +113,7 @@ bool UniverseClass::MainLoop() {
   for(i=0;i<NUM_ORGANISMS + NUM_FOOD;i++) {
     // Each Organism is represented by a unique Id
     token = idserver->GetToken();
-    
+
     // Get a random position in the world
     pos = world->NewPosition();
 
@@ -133,9 +133,9 @@ bool UniverseClass::MainLoop() {
     if(i>=NUM_ORGANISMS)
       o->Type(ORGANISM_FOOD); // Make it into food instead!
     else // otherwise give it full energy to start
-      o->Energy().EatFood(o->Energy().FoodCap()); 
+      o->Energy().EatFood(o->Energy().FoodCap());
   }
-  
+
   int frames = 0;
   long start_time = time(NULL);
   long cur_time = start_time;
@@ -178,7 +178,7 @@ bool UniverseClass::Update() {
   GeneClass *genes;
 
   if(!pause) {
-  while((o=orglist->Next())) { 
+  while((o=orglist->Next())) {
 
     // If the Organism has gone off to never-never land
     if(isnan(o->Pos().X()) || isnan(o->Pos().Z())) {
@@ -188,7 +188,7 @@ bool UniverseClass::Update() {
 
 
     if(o->Type()==ORGANISM_LIVE) livelist.push_back(o);
-    
+
     if(o->Type()==ORGANISM_FOOD) {
       if(!o->Lifetick()) { // check if food has decayed
 	orglist->Remove(o->Id());
@@ -250,7 +250,7 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
   VectorClass distv,dims;
   ColorClass color;
   AngleClass heading;
-  
+
   // Start by giving some inputs to the neural network
   inputs.push_back(float(rand())/RAND_MAX*2.0-1.0);
   inputs.push_back(o->Energy().Health());
@@ -329,9 +329,9 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
   while((signed int)inputs.size()<o->Brain().NumInputs()) inputs.push_back(float(rand())/RAND_MAX*2.0-1.0);
 #endif
 
-#ifdef _NN_DEBUG  
+#ifdef _NN_DEBUG
   printf("Num Inputs: %d\n",inputs.size());
-  for(i=0;i<(signed int)inputs.size();i++) 
+  for(i=0;i<(signed int)inputs.size();i++)
     printf("%f ",inputs[i]);
   printf("\n");
   getchar();
@@ -344,9 +344,9 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
 
   o->Brain().GetOutputs(outputs);
 
-#ifdef _NN_DEBUG  
+#ifdef _NN_DEBUG
   printf("Num Outputs: %d\n",inputs.size());
-  for(i=0;i<(signed int)outputs.size();i++) 
+  for(i=0;i<(signed int)outputs.size();i++)
     printf("%f ",outputs[i]);
   printf("\n");
   getchar();
@@ -367,13 +367,23 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
 
 
   // Set the Aggressive coloration
-  o->Color().R(double(( abs_d(outputs[3]) > FIGHT_THRESHOLD ? FIGHT_THRESHOLD : abs_d(outputs[3]) ) / (FIGHT_THRESHOLD)));
+  double aggression = abs_d(outputs[3]);
+  if(aggression > FIGHT_THRESHOLD) aggression = FIGHT_THRESHOLD;
+  o->Color().R(aggression / FIGHT_THRESHOLD);
 
-  
+  if(DEBUG_MODE) {
+    static int debug_counter = 0;
+    if(++debug_counter % 100 == 0) {
+      printf("Color: R=%f G=%f B=%f, outputs[3]=%f, aggression=%f\n",
+             o->Color().R(), o->Color().G(), o->Color().B(), outputs[3], aggression);
+    }
+  }
+
+
   // Find out if this organism is near to any food, and whether or not
   // it needs that food
   for(i=0;i<(signed int)foodlist.size();i++) {
-    if(o->Energy().Food() != o->Energy().FoodCap()) {  
+    if(o->Energy().Food() != o->Energy().FoodCap()) {
       if(foodlist[i]) {
 	distv=foodlist[i]->Pos() - o->Pos();
 	long bounds = o->Genes().Reach();
@@ -431,13 +441,13 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
       }
       break;
     }
-  }  
+  }
 
 #ifdef _DEBUG
   printf("%f\n",(double)o->Genes().MaxSpeed());
 #endif
 
-  
+
   return true;
 }
 
@@ -465,7 +475,7 @@ bool UniverseClass::Fight(OrganismClass *o1, OrganismClass *o2) {
 
   // if ya don't got enough energy you can't do any damage...
   if(o1->Energy().Food() < energy_used) return false;
-  
+
   // Use it if you got it
   o1->Energy().UseEnergy(energy_used);
   cout << "Fight!" << endl;
@@ -539,14 +549,14 @@ bool UniverseClass::Mate(OrganismClass *o1, OrganismClass *o2) {
 
   // Give the new guy energy that mommy and daddy spent
   o3->Energy().EatFood(o1_spend + o2_spend);
-  
+
   return true;
 }
 
 bool UniverseClass::UpdateDraw() {
   orglist->Rewind();
   OrganismClass *o;
-  
+
   PrepareDraw();
 
   DrawLandscape();
@@ -593,7 +603,7 @@ bool UniverseClass::CheckKeys() {
   double yrot=world->Heading().Angle();
 
   bool retval=ogl->CheckInput(xpos,ypos,zpos,yrot,done,pause);
- 
+
   world->Pos().X(xpos);
   world->Pos().Y(ypos);
   world->Pos().Z(zpos);
