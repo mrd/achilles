@@ -101,15 +101,26 @@ Page up/down controls position on the Y axis (up or down)
 Contact
 ~~~~~~~
 
-Web Page: http://achilles.sourceforge.net/
+Web Page: http://github.com/mrd/achilles
 
 Any comments, questions, patches and changes should be submitted to
 
 Matthew Danish
-mdanish@andrew.cmu.edu
+mrd@debian.org
 
 If you have come up with a port to any other platform I'd be happy to hear
 and incorporate it into the main source tree.
 
 Thank you
 
+
+License
+~~~~~~~
+
+GPLv2, see COPYING for details.
+
+
+Contributors
+~~~~~~~~~~~~
+
+Thanks go out to these contributors over the years: Christoph Berg, Matej Vela, Michael Ablassmeier, Manfred Lichtenstern, Mohammed Adnène Trojette, Gianfranco Costamagna, Tobias Frost, David William Richmond Davies-Jones, Joao Eriberto Mota Filho, Alexandre Detiste
