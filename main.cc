@@ -39,6 +39,15 @@ bool ShowLicense();
 
 bool ShowUsage(char *);
 
+// Returns the numeric value following option argv[i], advancing i past it
+static int OptionValue(int argc, char *argv[], int &i) {
+  if(i+1 >= argc) {
+    fprintf(stderr,"Option '%s' needs a value.  Use '-h' for help.\n",argv[i]);
+    exit(1);
+  }
+  return atoi(argv[++i]);
+}
+
 bool ShowUsage(char *pn) {
   printf("Usage: %s [ -x <num of blocks in x axis> | -z <num blocks in z axis | -f <num of initial food> | --fps <target FPS> | --debug | <num of initial creatures> | -v | -h]\n",pn);
   printf("\n-v prints the version.\n-h prints this help.\n--debug enables debug output.\nRest are self explanatory.\nKeys\n~~~~\nYou start off in the middle of the \"world\"\nThe arrow keys move you around, up and down are forward and back,\nand right and left will turn you with respect to the y axis.\nPageUp moves you up the y axis and PageDown moves you down it.\nESC quits.\n");
@@ -56,8 +65,7 @@ int main(int argc, char *argv[]) {
   for(i=1;i<argc;i++) {
     if(argv[i][0]=='-') {
       if(strncmp(argv[i], "--fps", 5) == 0) {
-	i++;
-	TARGET_FPS = atoi(argv[i]);
+	TARGET_FPS = OptionValue(argc,argv,i);
       } else if(strncmp(argv[i], "--debug", 7) == 0) {
 	DEBUG_MODE = true;
       } else {
@@ -69,16 +77,13 @@ int main(int argc, char *argv[]) {
 	  printf("Achilles version %d\n",ACHILLES_VERSION);
 	  return 0;
 	case 'x':
-	  i++;
-	  FLOOR_BLOCKS_X = atoi(argv[i]);
+	  FLOOR_BLOCKS_X = OptionValue(argc,argv,i);
 	  break;
 	case 'z':
-	  i++;
-	  FLOOR_BLOCKS_Z = atoi(argv[i]);
+	  FLOOR_BLOCKS_Z = OptionValue(argc,argv,i);
 	  break;
 	case 'f':
-	  i++;
-	  NUM_FOOD = atoi(argv[i]);
+	  NUM_FOOD = OptionValue(argc,argv,i);
 	  break;
 	default:
 	  printf("That wasn't an option.  Use '-h' for help.\n");

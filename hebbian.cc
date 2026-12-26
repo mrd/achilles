@@ -56,6 +56,7 @@ NeuralNet::NeuralNet(int n,int n_layers,int ins,int outs,float _td) {
   for(i=0;i<n;i++) {
     if(i<num_per_layer) inner[i].num_inputs=num_in;
     else inner[i].num_inputs=num_per_layer;
+    inner[i].output=0;
     inner[i].weights=new float[inner[i].num_inputs];
     inner[i].inputs=new int[inner[i].num_inputs];
 
@@ -71,6 +72,7 @@ NeuralNet::NeuralNet(int n,int n_layers,int ins,int outs,float _td) {
     input[i]=0;
   for(i=0;i<num_out;i++) {
     output[i].num_inputs=num_per_layer;
+    output[i].output=0; // may be read by a neighbour before the first RunNet
     output[i].weights=new float[output[i].num_inputs];
     output[i].inputs=new int[output[i].num_inputs];
 
@@ -85,6 +87,15 @@ NeuralNet::NeuralNet(int n,int n_layers,int ins,int outs,float _td) {
 }
 
 NeuralNet::~NeuralNet() {
+  int i;
+  for(i=0;i<num_inner;i++) {
+    delete [] inner[i].weights;
+    delete [] inner[i].inputs;
+  }
+  for(i=0;i<num_out;i++) {
+    delete [] output[i].weights;
+    delete [] output[i].inputs;
+  }
   delete [] inner;
   delete [] output;
   delete [] input;

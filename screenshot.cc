@@ -94,8 +94,8 @@ bool PNGScreenShot(const char *filename) {
   png_write_end(png_ptr, info_ptr);
   png_destroy_write_struct(&png_ptr, &info_ptr);
   
-  delete row_pointers;
-  delete data;
+  delete [] row_pointers;
+  delete [] data;
   fclose(_fp);
   
   fprintf(stderr, "Wrote screenshot to %s\n", filename);

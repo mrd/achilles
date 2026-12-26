@@ -54,7 +54,7 @@ public:
   bool MainLoop();
   bool Update();
   bool UpdateDraw();
-  bool UpdateOrganism(OrganismClass *,vector<OrganismClass *>,int);
+  bool UpdateOrganism(OrganismClass *,vector<OrganismClass *> &,int);
   bool DrawOrganism(OrganismClass *);
   bool PrepareDraw();
   bool DrawLandscape();

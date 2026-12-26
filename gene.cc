@@ -132,6 +132,10 @@ bool GeneClass::MakeViable() {
   int i,j;
   double tmp;
 
+  // Scale the raw random values first, so the volume limit applies to real sizes
+  for(i=0;i<NUM_GENES;i++)
+    DNA[i]=SCALE(DNA[i],0,RAND_MAX,GeneLimits[i].min,GeneLimits[i].max);
+
   do {
     j=0;
     for(i=0;i<3;i++) {
@@ -141,9 +145,6 @@ bool GeneClass::MakeViable() {
     tmp = DNA[0] * DNA[1] * DNA[2];
   } while(tmp > MAX_VOLUME && (DNA[j]=long(double(DNA[j])*double(MAX_VOLUME/tmp))));
 
-
-  for(i=0;i<NUM_GENES;i++)
-    DNA[i]=SCALE(DNA[i],0,RAND_MAX,GeneLimits[i].min,GeneLimits[i].max);
 
   return true;
 }

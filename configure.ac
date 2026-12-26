@@ -29,11 +29,24 @@ AC_CHECK_LIB(GLU,gluPerspective,,[AC_MSG_WARN([If this is Linux, you need libGLU
 AC_CHECK_LIB(Xxf86dga, XDGAOpenFramebuffer)
 AC_CHECK_LIB(Xxf86vm, XF86VidModeQueryVersion)
 AC_CHECK_LIB(Xv, XvQueryExtension)
-AC_CHECK_LIB(SDL, SDL_SetVideoMode)
+AC_CHECK_LIB(SDL, SDL_SetVideoMode,, [AC_MSG_ERROR([SDL 1.2 library not found (Debian/Ubuntu: libsdl1.2-dev)])])
+
+if test "x$ac_cv_lib_GL_glEnable" != xyes && test "x$ac_cv_lib_opengl32_glEnable" != xyes; then
+  AC_MSG_ERROR([OpenGL library not found (Debian/Ubuntu: libgl-dev)])
+fi
+if test "x$ac_cv_lib_GLU_gluPerspective" != xyes && test "x$ac_cv_lib_glu32_gluPerspective" != xyes; then
+  AC_MSG_ERROR([GLU library not found (Debian/Ubuntu: libglu1-mesa-dev)])
+fi
 
 dnl Checks for header files.
 AC_HEADER_STDC
 AC_CHECK_HEADERS(GL/gl.h GL/glu.h SDL/SDL.h SDL.h limits.h)
+if test "x$ac_cv_header_SDL_SDL_h" != xyes; then
+  AC_MSG_ERROR([SDL/SDL.h not found (Debian/Ubuntu: libsdl1.2-dev)])
+fi
+if test "x$ac_cv_header_GL_gl_h" != xyes || test "x$ac_cv_header_GL_glu_h" != xyes; then
+  AC_MSG_ERROR([OpenGL headers GL/gl.h and GL/glu.h not found (Debian/Ubuntu: libgl-dev libglu1-mesa-dev)])
+fi
 
 dnl Checks for typedefs, structures, and compiler characteristics.
 AC_C_CONST
