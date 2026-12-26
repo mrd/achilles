@@ -1,0 +1,61 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PACKAGES: >-
+    libsdl2-dev libgl-dev libglu1-mesa-dev libpng-dev pkg-config
+    libgl1-mesa-dri xvfb xauth
+
+jobs:
+  cmake:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y $PACKAGES
+      - run: cmake -B build -DCMAKE_CXX_COMPILER=${{ matrix.compiler }}
+      - run: cmake --build build -j
+      - run: cmake --install build --prefix "$PWD/dest"
+      - run: ./dest/bin/achilles -v
+
+  # Run the simulation headless; any memory error, undefined behaviour or
+  # leak makes the program exit with an error.
+  sanitizers:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        organisms: [10, 30]
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y $PACKAGES
+      - run: >-
+          cmake -B build -DCMAKE_BUILD_TYPE=Debug
+          "-DCMAKE_CXX_FLAGS=-O1 -fsanitize=address,undefined -fno-sanitize-recover=all"
+      - run: cmake --build build -j
+      - name: Simulate for 60 seconds
+        env:
+          LSAN_OPTIONS: suppressions=${{ github.workspace }}/.github/lsan.supp
+        # timeout sends SIGTERM, which SDL turns into a normal quit
+        run: >-
+          xvfb-run -a timeout --preserve-status -k 30 60
+          ./build/achilles --fps 100000 -x 16 -z 16 -f 10 ${{ matrix.organisms }}
+
+  autotools:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update && sudo apt-get install -y $PACKAGES autoconf automake
+      - run: ./configure
+      - run: make
+      - run: make dist
