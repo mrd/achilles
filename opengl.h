@@ -23,18 +23,15 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #include<stack>
 
 #include"conf.h"
-#ifdef HAVE_SDL_SDL_H
-#include<SDL/SDL.h>
-#else 
 #include<SDL.h>
-#endif
 
 class OrganismClass;
 struct EventStack;
 
 class OpenGLClass {
 private:
-  SDL_Surface *surface;
+  SDL_Window *window;
+  SDL_GLContext context;
   bool took_screenshot;
 public:
   OpenGLClass(int,char **);

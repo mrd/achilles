@@ -21,7 +21,7 @@ using namespace std;
 #include<iostream>
 #include<stdio.h>
 #include<math.h>
-#include<SDL/SDL.h>
+#include<SDL.h>
 #include"universe.h"
 #include"defines.h"
 #include"opengl.h"
