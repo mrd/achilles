@@ -33,7 +33,9 @@ using namespace std;
 
 extern int FLOOR_BLOCKS_Z,FLOOR_BLOCKS_X,NUM_FOOD,NUM_ORGANISMS;
 
-OpenGLClass::OpenGLClass(int argc, char **argv) {
+OpenGLClass::OpenGLClass(int argc, char **argv) :
+  took_screenshot(false)
+{
  if ( SDL_Init(SDL_INIT_VIDEO) < 0 ) {
     fprintf(stderr, "Unable to initialize SDL: %s\n", SDL_GetError());
     exit(1);

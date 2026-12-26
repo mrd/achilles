@@ -152,6 +152,7 @@ bool OrganismListClass::Pop() {
   } else {
     cur = end = start;
   }
+  delete tmp->o;
   delete tmp;
   return true;
 }
@@ -159,6 +160,7 @@ bool OrganismListClass::Pop() {
 bool OrganismListClass::Dequeue() {
   if(IsEmpty()) return false;
   end=end->prev;
+  delete end->next->o;
   delete end->next;
   end->next=NULL;
   return true;
@@ -176,6 +178,7 @@ bool OrganismListClass::Remove(int n) {
       if(tmp->next)
 	tmp->next->prev=tmp->prev;
       cur=tmp->prev;
+      delete tmp->o; // the list owns its organisms (id may refer into it)
       delete tmp;
       return true;
     }
@@ -194,6 +197,7 @@ bool OrganismListClass::Remove(IdClass &id) {
       if(tmp->next)
 	tmp->next->prev=tmp->prev;
       cur=tmp->prev;
+      delete tmp->o; // the list owns its organisms (id may refer into it)
       delete tmp;
       return true;
     }

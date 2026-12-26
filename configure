@@ -6667,8 +6667,17 @@ then :
 
   LIBS="-lSDL $LIBS"
 
+else $as_nop
+  as_fn_error $? "SDL 1.2 library not found (Debian/Ubuntu: libsdl1.2-dev)" "$LINENO" 5
 fi
 
+
+if test "x$ac_cv_lib_GL_glEnable" != xyes && test "x$ac_cv_lib_opengl32_glEnable" != xyes; then
+  as_fn_error $? "OpenGL library not found (Debian/Ubuntu: libgl-dev)" "$LINENO" 5
+fi
+if test "x$ac_cv_lib_GLU_gluPerspective" != xyes && test "x$ac_cv_lib_glu32_gluPerspective" != xyes; then
+  as_fn_error $? "GLU library not found (Debian/Ubuntu: libglu1-mesa-dev)" "$LINENO" 5
+fi
 
 ac_header= ac_cache=
 for ac_item in $ac_header_c_list
@@ -6876,6 +6885,12 @@ then :
 
 fi
 
+if test "x$ac_cv_header_SDL_SDL_h" != xyes; then
+  as_fn_error $? "SDL/SDL.h not found (Debian/Ubuntu: libsdl1.2-dev)" "$LINENO" 5
+fi
+if test "x$ac_cv_header_GL_gl_h" != xyes || test "x$ac_cv_header_GL_glu_h" != xyes; then
+  as_fn_error $? "OpenGL headers GL/gl.h and GL/glu.h not found (Debian/Ubuntu: libgl-dev libglu1-mesa-dev)" "$LINENO" 5
+fi
 
 { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for an ANSI C-conforming const" >&5
 printf %s "checking for an ANSI C-conforming const... " >&6; }

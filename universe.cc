@@ -82,6 +82,7 @@ float abs_f(float n) {
 
 UniverseClass::UniverseClass(int argc, char **argv) {
   done = 0;
+  pause = 0;
   ogl = new OpenGLClass(argc,argv);
   world = new WorldClass(argc,argv);
   orglist = new OrganismListClass;
@@ -240,7 +241,7 @@ bool UniverseClass::Update() {
   return true;
 }
 
-bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> foodlist,int org_count) {
+bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> &foodlist,int org_count) {
   int i;
   vector<float> inputs,outputs;
   OrganismClass *tmp,*mate=NULL;
@@ -390,7 +391,7 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
 	distv.X(abs_d(distv.X()) - bounds - o->Size().X());
 	distv.Z(abs_d(distv.Z()) - bounds - o->Size().Z());
 	if(distv.X() <= 0 && distv.Z() <= 0) {
-	  double amt_food=(1-double(bounds/MAX_REACH)) * foodlist[i]->Energy().HealthCap() * (1+o->Genes().Metabolism());
+	  double amt_food=(1-double(bounds)/MAX_REACH) * foodlist[i]->Energy().HealthCap() * (1+o->Genes().Metabolism());
 #ifdef _DEBUG_FOOD
 	  printf("Food Eaten: %f\n",amt_food);
 #endif
@@ -434,7 +435,7 @@ bool UniverseClass::UpdateOrganism(OrganismClass *o,vector<OrganismClass *> food
       cout << "Fight: " << outputs[3] << " " << mate_outputs[3] << endl;
       cout << "Mate: " << outputs[2] << " " << mate_outputs[2] << endl;
 #endif
-      if(abs_f(mate_outputs[3]) * abs_f(outputs[3]) > FIGHT_THRESHOLD*FIGHT_THRESHOLD * NUM_ORGANISMS/org_count ) {
+      if(abs_f(mate_outputs[3]) * abs_f(outputs[3]) > double(FIGHT_THRESHOLD)*FIGHT_THRESHOLD * NUM_ORGANISMS/org_count ) {
 	Fight(o,mate);
       } else if (org_count < NUM_ORGANISMS+2*NUM_FOOD && abs_f(mate_outputs[2]) * abs_f(outputs[2]) > REPRODUCTION_THRESHOLD * org_count/NUM_ORGANISMS) {
 	Mate(o,mate);

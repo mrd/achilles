@@ -34,3 +34,13 @@
  * Removed obsolete autoconf files (acconfig.h, stamp-h.in)
  * Display contributors in license message
 
+Unreleased:
+ * Fixed fight threshold overflow that prevented mating with 22+ organisms
+ * Fixed memory leaks of removed organisms and neural network weights
+ * Fixed the same food being eaten by several organisms in one tick
+ * Fixed uninitialized pause, screenshot and neurode output state
+ * Apply body volume limit to scaled genes (random organisms are now larger)
+ * Longer reach now reduces the energy gained from food, as intended
+ * Report an error instead of crashing when an option is missing its value
+ * configure now stops if SDL, OpenGL or GLU is missing
+ * Fixed 'make dist' and mismatched delete in screenshot code
