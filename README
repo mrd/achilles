@@ -54,6 +54,16 @@ Ported to Solaris
 Installation
 ~~~~~~~~~~~~
 
+On Debian/Ubuntu, first install what you need with:
+
+apt install cmake g++ libsdl2-dev libgl-dev libglu1-mesa-dev libpng-dev
+
+Then build and install with CMake:
+
+cmake -B build && cmake --build build && sudo cmake --install build
+
+The autoconf build still works too, and also needs pkg-config:
+
 ./configure && make && make install
 
 Should be able to ignore any warnings related to platform-specific libs,

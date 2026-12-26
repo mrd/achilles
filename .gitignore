@@ -13,3 +13,6 @@ Makefile
 
 # Editor backups
 *~
+
+# CMake
+build/
