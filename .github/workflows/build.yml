@@ -10,7 +10,7 @@ permissions:
 
 env:
   PACKAGES: >-
-    libsdl2-dev libgl-dev libglu1-mesa-dev libpng-dev pkg-config
+    libsdl2-dev libgl-dev libglu1-mesa-dev libpng-dev
     libgl1-mesa-dri xvfb xauth
 
 jobs:
@@ -50,12 +50,3 @@ jobs:
         run: >-
           xvfb-run -a timeout --preserve-status -k 30 60
           ./build/achilles --fps 100000 -x 16 -z 16 -f 10 ${{ matrix.organisms }}
-
-  autotools:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-      - run: sudo apt-get update && sudo apt-get install -y $PACKAGES autoconf automake
-      - run: ./configure
-      - run: make
-      - run: make dist
