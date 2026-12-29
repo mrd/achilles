@@ -1,0 +1,2 @@
+# One-off allocation made while SDL opens the window, not ours
+leak:libdbus

@@ -21,7 +21,6 @@ using namespace std;
 #include"opengl.h"
 #include<GL/gl.h>
 #include<GL/glu.h>
-//#include<SDL/SDL.h>
 #include<math.h>
 #include<iostream>
 #include"org.h"
@@ -36,18 +35,27 @@ extern int FLOOR_BLOCKS_Z,FLOOR_BLOCKS_X,NUM_FOOD,NUM_ORGANISMS;
 OpenGLClass::OpenGLClass(int argc, char **argv) :
   took_screenshot(false)
 {
- if ( SDL_Init(SDL_INIT_VIDEO) < 0 ) {
+  // We supply our own main(), so tell SDL not to expect SDL_main
+  SDL_SetMainReady();
+  if ( SDL_Init(SDL_INIT_VIDEO) < 0 ) {
     fprintf(stderr, "Unable to initialize SDL: %s\n", SDL_GetError());
     exit(1);
   }
-  if ( (surface=SDL_SetVideoMode(SCREEN_W, SCREEN_H, 0, SDL_OPENGL)) == NULL ) {
-    fprintf(stderr, "Unable to create OpenGL screen: %s\n", SDL_GetError());
+  window = SDL_CreateWindow("Achilles", SDL_WINDOWPOS_UNDEFINED,
+			    SDL_WINDOWPOS_UNDEFINED, SCREEN_W, SCREEN_H,
+			    SDL_WINDOW_OPENGL);
+  if ( window == NULL ) {
+    fprintf(stderr, "Unable to create window: %s\n", SDL_GetError());
     SDL_Quit();
     exit(2);
   }
-
-  SDL_WM_SetCaption("Achilles", NULL);
-
+  context = SDL_GL_CreateContext(window);
+  if ( context == NULL ) {
+    fprintf(stderr, "Unable to create OpenGL context: %s\n", SDL_GetError());
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+    exit(2);
+  }
 
   InitGL(SCREEN_W,SCREEN_H);
 }
@@ -84,6 +92,8 @@ bool OpenGLClass::InitGL(int W,int H) {
 
 
 OpenGLClass::~OpenGLClass() {
+  SDL_GL_DeleteContext(context);
+  SDL_DestroyWindow(window);
   SDL_Quit();
 }
 
@@ -94,7 +104,7 @@ bool OpenGLClass::Clear() {
 }
 
 bool OpenGLClass::SwapBuffers() {
-  SDL_GL_SwapBuffers();
+  SDL_GL_SwapWindow(window);
   return true;
 }
 
@@ -265,7 +275,7 @@ bool OpenGLClass::DrawStack(stack<EventStack> &s) {
 }
 
 bool OpenGLClass::CheckInput(double &xpos,double &ypos,double &zpos,double &yrot, int &done, int &pause) {
-  Uint8 *keys;
+  const Uint8 *keys;
   SDL_Event event;
 
   while ( SDL_PollEvent(&event) ) {
@@ -279,43 +289,46 @@ bool OpenGLClass::CheckInput(double &xpos,double &ypos,double &zpos,double &yrot
     }
   }
   
-  keys=SDL_GetKeyState(NULL);
+  keys=SDL_GetKeyboardState(NULL);
+  // Letters go by keyboard layout rather than physical position
+  const SDL_Scancode key_p = SDL_GetScancodeFromKey(SDLK_p);
+  const SDL_Scancode key_s = SDL_GetScancodeFromKey(SDLK_s);
 
 #define piover180 MY_PI/180
   
-  if ( keys[SDLK_UP] == SDL_PRESSED ) {
+  if ( keys[SDL_SCANCODE_UP] == SDL_PRESSED ) {
     xpos -= (double)sin(yrot*piover180) * USER_SPEED;
     zpos -= (double)cos(yrot*piover180) * USER_SPEED; 
   }
-  if ( keys[SDLK_DOWN] == SDL_PRESSED ) {
+  if ( keys[SDL_SCANCODE_DOWN] == SDL_PRESSED ) {
     xpos += (double)sin(yrot*piover180) * USER_SPEED;
     zpos += (double)cos(yrot*piover180) * USER_SPEED;  
   }
-  if ( keys[SDLK_LEFT] == SDL_PRESSED ) {
+  if ( keys[SDL_SCANCODE_LEFT] == SDL_PRESSED ) {
     yrot += 4.0;
   }
-  if ( keys[SDLK_RIGHT] == SDL_PRESSED ) {
+  if ( keys[SDL_SCANCODE_RIGHT] == SDL_PRESSED ) {
     yrot -= 4.0;
   }
-  if ( keys[SDLK_PAGEUP] == SDL_PRESSED ) {
+  if ( keys[SDL_SCANCODE_PAGEUP] == SDL_PRESSED ) {
     ypos += USER_SPEED;
   }
-  if ( keys[SDLK_PAGEDOWN] == SDL_PRESSED ) {
+  if ( keys[SDL_SCANCODE_PAGEDOWN] == SDL_PRESSED ) {
     ypos-= USER_SPEED;
   }
-  if ( keys[SDLK_p] == SDL_PRESSED ) {
+  if ( keys[key_p] == SDL_PRESSED ) {
     if(pause == 0) pause = 2;
     if(pause == 1) pause = -1;
   }
-  if ( keys[SDLK_p] != SDL_PRESSED) {
+  if ( keys[key_p] != SDL_PRESSED) {
     if(pause == 2) pause = 1;
     if(pause == -1) pause = 0;
   }
-  if ( !took_screenshot && keys[SDLK_s] == SDL_PRESSED) {
+  if ( !took_screenshot && keys[key_s] == SDL_PRESSED) {
     took_screenshot=1;
     Screenshot("screenshot.png");
   }
-  if ( took_screenshot && keys[SDLK_s] != SDL_PRESSED) {
+  if ( took_screenshot && keys[key_s] != SDL_PRESSED) {
     took_screenshot=0;
   }
   return true;

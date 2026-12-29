@@ -35,6 +35,8 @@
  * Display contributors in license message
 
 Unreleased:
+ * Ported from SDL 1.2 to SDL 2
+ * Added a CMake build, and automatic builds and tests on GitHub
  * Fixed fight threshold overflow that prevented mating with 22+ organisms
  * Fixed memory leaks of removed organisms and neural network weights
  * Fixed the same food being eaten by several organisms in one tick

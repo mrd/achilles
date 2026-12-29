@@ -16,7 +16,7 @@ build.  Hopefully it will be in the Debian "woody" release, when
 that rolls out!
 
 For everyone else:
-Very simply, to install this, you need OpenGL, GLU, GLUT and SDL
+Very simply, to install this, you need OpenGL, GLU and SDL 2
 
 If you want the ability to take PNG screenshots, you will need
 zlib and libpng in addition.
@@ -27,21 +27,19 @@ Mesa3D at http://www.mesa3d.org
 libpng is http://www.libpng.org/pub/png/libpng.html
 zlib is ftp://ftp.freesoftware.com/pub/infozip/zlib/zlib.html
 
-GLU and GLUT as of now come with Mesa3D
+GLU as of now comes with Mesa3D
 zlib and libpng are usually included with most Linux distributions
 The zlib library is named libz.so
 
 SDL is Simple Directmedia Layer and is at
-http://www.devolution.com/~slouken/projects/SDL/
+https://www.libsdl.org (on Debian/Ubuntu: libsdl2-dev)
 
 
 Platforms
 ~~~~~~~~~
 
 Right now I've only got it running on Linux/x86 but it should be trivial to
-port, to any platform that is supported by SDL, and it can be fairly
-easily converted to GLUT only which would make it extremely portable..
-but SDL is a much nicer library than GLUT in my opinion.
+port, to any platform that is supported by SDL.
 
 1:
 Fixed for Debian/Alpha
@@ -55,6 +53,16 @@ Ported to Solaris
 
 Installation
 ~~~~~~~~~~~~
+
+On Debian/Ubuntu, first install what you need with:
+
+apt install cmake g++ libsdl2-dev libgl-dev libglu1-mesa-dev libpng-dev
+
+Then build and install with CMake:
+
+cmake -B build && cmake --build build && sudo cmake --install build
+
+The autoconf build still works too, and also needs pkg-config:
 
 ./configure && make && make install
 
