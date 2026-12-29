@@ -2,7 +2,6 @@
 #define DEFINES_H_98456
 
 #include<limits.h>
-#include"conf.h"
 
 #ifdef HAVE_LIBPNG
 #define PNG_SCREENSHOT

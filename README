@@ -28,8 +28,7 @@ Platforms
 ~~~~~~~~~
 
 Achilles is developed and tested on Linux.  It should be possible to port it
-to any platform supported by SDL 2 and OpenGL.  It ran on Solaris and Win32
-(Cygwin) many years ago, but those ports have not been tested recently.
+to any platform supported by SDL 2 and OpenGL.
 
 
 Installation
@@ -46,16 +45,6 @@ cmake --build build
 sudo cmake --install build
 
 To try it without installing, run ./build/achilles
-
-The older autoconf build still works too, and also needs make and pkg-config:
-
-./configure && make && sudo make install
-
-Should be able to ignore any warnings related to platform-specific libs,
-unless it pertains to your platform :)
-
-The old Makefiles for Solaris and Win32 are also included, but are untested
-with SDL 2: make -f Makefile.solaris or make -f Makefile.win32
 
 
 Command-line Options

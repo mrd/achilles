@@ -22,7 +22,6 @@ Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
 #define OPENGL_H_67548
 #include<stack>
 
-#include"conf.h"
 #include<SDL.h>
 
 class OrganismClass;
