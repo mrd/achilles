@@ -1,7 +1,12 @@
-Quick way: ./configure && make && make install
+Quick way, using CMake:
+
+cmake -B build
+cmake --build build
+sudo cmake --install build
+
+Or, using autoconf:
+
+./configure && make && sudo make install
 See ./configure --help for more options
 
-
-Should be able to ignore any warnings related to platform-specific libs,
-unless it pertains to your platform :)
-
+See README for the libraries you need to install first.
