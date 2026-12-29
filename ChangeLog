@@ -34,7 +34,7 @@
  * Removed obsolete autoconf files (acconfig.h, stamp-h.in)
  * Display contributors in license message
 
-Unreleased:
+4 (12/29/2026):
  * Ported from SDL 1.2 to SDL 2
  * Added a CMake build, and automatic builds and tests on GitHub
  * Fixed fight threshold overflow that prevented mating with 22+ organisms
@@ -46,3 +46,4 @@ Unreleased:
  * Report an error instead of crashing when an option is missing its value
  * configure now stops if SDL, OpenGL or GLU is missing
  * Fixed 'make dist' and mismatched delete in screenshot code
+ * Updated README, INSTALL and website

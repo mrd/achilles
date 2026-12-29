@@ -9,7 +9,7 @@
 #endif
 
 
-#define ACHILLES_VERSION 3
+#define ACHILLES_VERSION 4
 
 #define USER_SPEED 0.2
 #define SCREEN_W 640
